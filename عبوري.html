@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لكِ يا عبير ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* قلوب متطايرة في الخلفية */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 10s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 2s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* رسم القلب */
+        canvas {
+            display: block;
+            filter: drop-shadow(0 0 30px rgba(255, 0, 100, 0.5));
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            10% {
+                transform: scale(1.1);
+            }
+            20% {
+                transform: scale(1);
+            }
+            30% {
+                transform: scale(1.1);
+            }
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        /* النص داخل القلب */
+        .heart-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.8),
+                0 0 20px rgba(255, 255, 255, 0.6),
+                0 0 30px rgba(255, 255, 255, 0.4),
+                2px 2px 10px rgba(0, 0, 0, 0.5);
+            animation: textGlow 2s ease-in-out infinite;
+            white-space: nowrap;
+            z-index: 20;
+        }
+
+        @keyframes textGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px rgba(255, 255, 255, 0.8),
+                    0 0 20px rgba(255, 255, 255, 0.6),
+                    0 0 30px rgba(255, 255, 255, 0.4),
+                    2px 2px 10px rgba(0, 0, 0, 0.5);
+            }
+            50% {
+                text-shadow: 
+                    0 0 20px rgba(255, 255, 255, 1),
+                    0 0 30px rgba(255, 200, 200, 0.8),
+                    0 0 40px rgba(255, 150, 150, 0.6),
+                    2px 2px 10px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        /* رسالة في الأسفل */
+        .message {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 3s ease;
+            z-index: 30;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .message p {
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        /* جزيئات متلألئة */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* للهواتف */
+        @media (max-width: 768px) {
+            canvas {
+                max-width: 90vw;
+                height: auto;
+            }
+
+            .heart-text {
+                font-size: 32px;
+            }
+
+            .message {
+                font-size: 18px;
+                bottom: 30px;
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- قلوب متطايرة -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- الحاوية الرئيسية -->
+    <div class="container">
+        <canvas id="heartCanvas" width="600" height="600"></canvas>
+        <div class="heart-text">لكِ يا عبير ❤️</div>
+    </div>
+
+    <!-- الرسالة -->
+    <div class="message">
+        <p>أمي الغالية 🌹</p>
+        <p>أنتِ نور حياتي وسر سعادتي</p>
+        <p>أحبكِ كثيراً ❤️</p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // رسم القلب من البداية للنهاية
+        function drawHeart() {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = 15;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // إنشاء تدرج لوني جميل
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#ff0844');
+            gradient.addColorStop(0.5, '#ff5478');
+            gradient.addColorStop(1, '#ff0844');
+
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+
+            // رسم القلب باستخدام معادلة رياضية
+            for (let t = 0; t <= 2 * Math.PI; t += 0.01) {
+                const x = centerX + scale * 16 * Math.pow(Math.sin(t), 3);
+                const y = centerY - scale * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                
+                if (t === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+
+            ctx.closePath();
+            ctx.fill();
+
+            // إضافة ظل داخلي
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+            ctx.shadowBlur = 20;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 10;
+
+            // إضافة حدود لامعة
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+        }
+
+        // رسم القلب
+        drawHeart();
+
+        // إنشاء قلوب متطايرة
+        const floatingHeartsContainer = document.getElementById('floatingHearts');
+        
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            floatingHeartsContainer.appendChild(heart);
+
+            // حذف القلب بعد انتهاء الأنيميشن
+            setTimeout(() => {
+                heart.remove();
+            }, 15000);
+        }
+
+        // إنشاء قلوب جديدة باستمرار
+        setInterval(createFloatingHeart, 500);
+
+        // إنشاء 20 قلب في البداية
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createFloatingHeart, i * 300);
+        }
+
+        // إضافة جزيئات متلألئة حول القلب
+        function createSparkles() {
+            const container = document.querySelector('.container');
+            
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                
+                const angle = (Math.PI * 2 * i) / 30;
+                const distance = 250 + Math.random() * 50;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+                
+                sparkle.style.left = `calc(50% + ${x}px)`;
+                sparkle.style.top = `calc(50% + ${y}px)`;
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                
+                container.appendChild(sparkle);
+            }
+        }
+
+        createSparkles();
+
+        // تحديث الرسم عند تغيير حجم الشاشة
+        window.addEventListener('resize', () => {
+            drawHeart();
+        });
+    </script>
+</body>
+</html>
